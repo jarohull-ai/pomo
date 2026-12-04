@@ -1,0 +1,96 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="light1" cx="45%" cy="-40%">
+      <stop offset="0%" style="stop-color:#31f7a5;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#31f7a5;stop-opacity:0" />
+    </radialGradient>
+    <radialGradient id="light2" cx="-30%" cy="130%">
+      <stop offset="0%" style="stop-color:#588bff;stop-opacity:0.08" />
+      <stop offset="100%" style="stop-color:#588bff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#101c24"/>
+
+  <!-- Light effects -->
+  <circle cx="360" cy="-200" r="425" fill="url(#light1)"/>
+  <circle cx="-150" cy="450" r="375" fill="url(#light2)"/>
+
+  <!-- Dot grid -->
+  <g opacity="0.17" fill="#5f8797">
+    <rect x="18" y="18" width="1" height="1"/><rect x="46" y="18" width="1" height="1"/><rect x="74" y="18" width="1" height="1"/>
+    <rect x="102" y="18" width="1" height="1"/><rect x="130" y="18" width="1" height="1"/><rect x="158" y="18" width="1" height="1"/>
+    <rect x="186" y="18" width="1" height="1"/><rect x="214" y="18" width="1" height="1"/><rect x="242" y="18" width="1" height="1"/>
+  </g>
+
+  <!-- Main container with border -->
+  <rect x="32" y="32" width="736" height="536" rx="22" fill="rgba(0,0,0,0.3)" stroke="#31444d" stroke-width="1"/>
+
+  <!-- Header -->
+  <g>
+    <!-- Icon -->
+    <circle cx="57" cy="57" r="21" fill="#163136" stroke="#31f7a5" stroke-width="1"/>
+    <text x="57" y="63" font-size="28" text-anchor="middle" dominant-baseline="middle">🍅</text>
+
+    <!-- Title -->
+    <text x="90" y="48" font-size="20" font-weight="600" fill="#eff9ff">Pomodoro Timer</text>
+    <text x="90" y="62" font-size="9" letter-spacing="1.6" fill="#7898a5" font-weight="300">FOCUS IN INTERVALS</text>
+
+    <!-- Clock -->
+    <text x="720" y="55" font-size="13" fill="#9bb8c2" font-family="monospace">09:42:15</text>
+  </g>
+
+  <!-- Timer Tile (left, large) -->
+  <g>
+    <rect x="48" y="90" width="380" height="380" rx="16" fill="rgba(1,8,13,0.6)" stroke="rgba(49,247,165,0.2)" stroke-width="1"/>
+
+    <!-- Label -->
+    <text x="68" y="115" font-size="14" fill="#7898a5" font-weight="300">TIMER</text>
+
+    <!-- Big time display -->
+    <text x="238" y="240" font-size="96" font-weight="300" text-anchor="middle" fill="#31f7a5" font-family="monospace">25:00</text>
+
+    <!-- Progress bar background -->
+    <rect x="68" y="280" width="340" height="3" rx="1.5" fill="#163136"/>
+    <!-- Progress bar (empty at start) -->
+    <rect x="68" y="280" width="1" height="3" rx="1.5" fill="#31f7a5"/>
+
+    <!-- Status text -->
+    <text x="68" y="310" font-size="11" fill="#9bb8c2">Ready to focus</text>
+  </g>
+
+  <!-- Sessions Tile (right, top) -->
+  <g>
+    <rect x="460" y="90" width="276" height="175" rx="12" fill="rgba(1,8,13,0.6)" stroke="rgba(49,247,165,0.2)" stroke-width="1"/>
+
+    <text x="480" y="115" font-size="12" fill="#7898a5" font-weight="300">SESSIONS</text>
+    <text x="480" y="155" font-size="48" font-weight="300" fill="#4fc3ff">0</text>
+    <text x="480" y="175" font-size="10" fill="#9bb8c2">today</text>
+    <text x="480" y="245" font-size="10" fill="#9bb8c2">Week: 0</text>
+  </g>
+
+  <!-- Status Tile (right, bottom) -->
+  <g>
+    <rect x="460" y="295" width="276" height="175" rx="12" fill="rgba(1,8,13,0.6)" stroke="rgba(49,247,165,0.2)" stroke-width="1"/>
+
+    <text x="480" y="320" font-size="12" fill="#7898a5" font-weight="300">STATUS</text>
+    <text x="480" y="360" font-size="32" font-weight="600" fill="#b18cff">🔵 READY</text>
+    <text x="480" y="380" font-size="10" fill="#9bb8c2">Click Start to begin</text>
+  </g>
+
+  <!-- Control Buttons -->
+  <g>
+    <!-- Start button -->
+    <rect x="48" y="510" width="100" height="40" rx="6" fill="#31f7a5" opacity="0.9"/>
+    <text x="98" y="535" font-size="14" text-anchor="middle" fill="#101c24" font-weight="600">START</text>
+
+    <!-- Reset button -->
+    <rect x="168" y="510" width="100" height="40" rx="6" fill="#31444d" stroke="#31f7a5" stroke-width="1"/>
+    <text x="218" y="535" font-size="14" text-anchor="middle" fill="#31f7a5" font-weight="600">RESET</text>
+
+    <!-- Settings button -->
+    <rect x="652" y="510" width="100" height="40" rx="6" fill="#31444d" stroke="#31f7a5" stroke-width="1"/>
+    <text x="702" y="535" font-size="14" text-anchor="middle" fill="#31f7a5" font-weight="600">SETTINGS</text>
+  </g>
+</svg>

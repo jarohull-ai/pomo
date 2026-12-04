@@ -1,0 +1,45 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="light1" cx="45%" cy="-40%">
+      <stop offset="0%" style="stop-color:#31f7a5;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#31f7a5;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#101c24"/>
+
+  <!-- Light effects -->
+  <circle cx="360" cy="-200" r="425" fill="url(#light1)"/>
+
+  <!-- Main container (blurred background) -->
+  <rect x="32" y="32" width="736" height="536" rx="22" fill="rgba(0,0,0,0.3)" stroke="#31444d" stroke-width="1" opacity="0.5"/>
+
+  <!-- Settings Dialog -->
+  <rect x="250" y="150" width="300" height="300" rx="12" fill="#1a2832" stroke="#31f7a5" stroke-width="2"/>
+
+  <!-- Dialog Title -->
+  <text x="400" y="180" font-size="18" font-weight="600" text-anchor="middle" fill="#eff9ff">SETTINGS</text>
+
+  <!-- Work Time Label -->
+  <text x="270" y="210" font-size="12" fill="#7898a5">Work time (minutes)</text>
+
+  <!-- Slider 1 - Work Time -->
+  <rect x="270" y="225" width="130" height="2" rx="1" fill="#163136"/>
+  <rect x="270" y="225" width="78" height="2" rx="1" fill="#31f7a5"/>
+  <circle cx="348" cy="226" r="6" fill="#31f7a5"/>
+  <text x="410" y="230" font-size="11" fill="#9bb8c2">25 min</text>
+
+  <!-- Break Time Label -->
+  <text x="270" y="265" font-size="12" fill="#7898a5">Break time (minutes)</text>
+
+  <!-- Slider 2 - Break Time -->
+  <rect x="270" y="280" width="130" height="2" rx="1" fill="#163136"/>
+  <rect x="270" y="280" width="26" height="2" rx="1" fill="#31f7a5"/>
+  <circle cx="296" cy="281" r="6" fill="#31f7a5"/>
+  <text x="410" y="285" font-size="11" fill="#9bb8c2">5 min</text>
+
+  <!-- Close Button -->
+  <rect x="270" y="400" width="130" height="35" rx="6" fill="#31444d" stroke="#31f7a5" stroke-width="1"/>
+  <text x="335" y="423" font-size="13" text-anchor="middle" fill="#31f7a5" font-weight="600">CLOSE</text>
+</svg>

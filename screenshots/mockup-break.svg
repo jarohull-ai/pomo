@@ -1,0 +1,74 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="light1" cx="45%" cy="-40%">
+      <stop offset="0%" style="stop-color:#6be38b;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#6be38b;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#101c24"/>
+
+  <!-- Light effects (green) -->
+  <circle cx="360" cy="-200" r="425" fill="url(#light1)"/>
+
+  <!-- Main container -->
+  <rect x="32" y="32" width="736" height="536" rx="22" fill="rgba(0,0,0,0.3)" stroke="#6be38b" stroke-width="1"/>
+
+  <!-- Header -->
+  <g>
+    <circle cx="57" cy="57" r="21" fill="#163136" stroke="#6be38b" stroke-width="1"/>
+    <text x="57" y="63" font-size="28" text-anchor="middle">🍅</text>
+    <text x="90" y="48" font-size="20" font-weight="600" fill="#eff9ff">Pomodoro Timer</text>
+    <text x="90" y="62" font-size="9" letter-spacing="1.6" fill="#7898a5" font-weight="300">FOCUS IN INTERVALS</text>
+    <text x="720" y="55" font-size="13" fill="#9bb8c2" font-family="monospace">10:08:15</text>
+  </g>
+
+  <!-- Timer Tile (BREAK - GREEN) -->
+  <g>
+    <rect x="48" y="90" width="380" height="380" rx="16" fill="rgba(1,8,13,0.6)" stroke="rgba(107,227,139,0.3)" stroke-width="1"/>
+
+    <text x="68" y="115" font-size="14" fill="#7898a5" font-weight="300">TIMER</text>
+    <text x="238" y="240" font-size="96" font-weight="300" text-anchor="middle" fill="#6be38b" font-family="monospace">04:18</text>
+
+    <!-- Progress bar (85% filled) -->
+    <rect x="68" y="280" width="340" height="3" rx="1.5" fill="#163136"/>
+    <linearGradient id="progress">
+      <stop offset="0%" style="stop-color:#6be38b;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#6be38b;stop-opacity:0.8"/>
+    </linearGradient>
+    <rect x="68" y="280" width="289" height="3" rx="1.5" fill="url(#progress)"/>
+
+    <text x="68" y="310" font-size="11" fill="#6be38b">🟢 BREAK TIME</text>
+    <text x="68" y="330" font-size="11" fill="#9bb8c2">Relax • 85% complete</text>
+  </g>
+
+  <!-- Sessions Tile -->
+  <g>
+    <rect x="460" y="90" width="276" height="175" rx="12" fill="rgba(1,8,13,0.6)" stroke="rgba(107,227,139,0.2)" stroke-width="1"/>
+    <text x="480" y="115" font-size="12" fill="#7898a5" font-weight="300">SESSIONS</text>
+    <text x="480" y="155" font-size="48" font-weight="300" fill="#4fc3ff">3</text>
+    <text x="480" y="175" font-size="10" fill="#9bb8c2">today</text>
+    <text x="480" y="245" font-size="10" fill="#9bb8c2">Week: 15</text>
+  </g>
+
+  <!-- Status Tile (GREEN - BREAK) -->
+  <g>
+    <rect x="460" y="295" width="276" height="175" rx="12" fill="rgba(1,8,13,0.6)" stroke="rgba(107,227,139,0.3)" stroke-width="1"/>
+    <text x="480" y="320" font-size="12" fill="#7898a5" font-weight="300">STATUS</text>
+    <text x="480" y="360" font-size="32" font-weight="600" fill="#6be38b">🟢 BREAK</text>
+    <text x="480" y="380" font-size="10" fill="#9bb8c2">Take it easy!</text>
+  </g>
+
+  <!-- Control Buttons -->
+  <g>
+    <rect x="48" y="510" width="100" height="40" rx="6" fill="rgba(107,227,139,0.9)"/>
+    <text x="98" y="535" font-size="14" text-anchor="middle" fill="#101c24" font-weight="600">PAUSE</text>
+
+    <rect x="168" y="510" width="100" height="40" rx="6" fill="#31444d" stroke="#6be38b" stroke-width="1"/>
+    <text x="218" y="535" font-size="14" text-anchor="middle" fill="#6be38b" font-weight="600">RESET</text>
+
+    <rect x="652" y="510" width="100" height="40" rx="6" fill="#31444d" stroke="#31f7a5" stroke-width="1"/>
+    <text x="702" y="535" font-size="14" text-anchor="middle" fill="#31f7a5" font-weight="600">SETTINGS</text>
+  </g>
+</svg>
