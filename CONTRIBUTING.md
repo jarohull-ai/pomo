@@ -1,10 +1,10 @@
 # 🤝 Contributing to Pomodoro Timer
 
-Dzięki za zainteresowanie wkładem w Pomodoro Timer! Każdy pull request, bug report, i sugestia są mile widziane.
+Thanks for your interest in contributing to Pomodoro Timer! Every pull request, bug report, and suggestion is welcome.
 
-## 🚀 Jak zacząć?
+## 🚀 Getting Started
 
-### Setup developerski
+### Developer Setup
 
 ```bash
 # Clone repo
@@ -17,52 +17,52 @@ cd pomo
 # Run
 ./build/pomo
 
-# (Opcjonalnie) Run testy
+# (Optional) Run tests
 ./bin/test
 ```
 
 ## 📝 Workflow
 
-1. **Fork** repo na swoim GitHubie
-2. **Clone** fork lokalnie
+1. **Fork** the repo on GitHub
+2. **Clone** your fork locally
 3. **Branch**: `git checkout -b feature/my-awesome-feature`
 4. **Commit**: `git commit -m "Add my awesome feature"`
 5. **Push**: `git push origin feature/my-awesome-feature`
-6. **Pull Request**: Otwórz PR na GitHub
+6. **Pull Request**: Open PR on GitHub
 
-### Commit messages
+### Commit Messages
 
-Używamy **imperatywny styl**:
+Use **imperative style**:
 
 ```
 Good:   "Add dark theme support"
-Bad:    "Added dark theme" lub "Adds dark theme"
+Bad:    "Added dark theme" or "Adds dark theme"
 
 Good:   "Fix timer not stopping on break end"
-Bad:    "Fixed bug" lub "Bug fix"
+Bad:    "Fixed bug" or "Bug fix"
 ```
 
 Format:
 ```
 <type>: <description>
 
-<optional body>
+<optional body explaining why>
 
 Closes #<issue-number> (if applicable)
 ```
 
-Typy: `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `chore`
+**Types:** `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `chore`
 
-## 🐛 Znalazłeś bug?
+## 🐛 Found a Bug?
 
-1. **Check Issues** - może już jest zgłoszony
-2. **Otwórz Issue** z:
-   - Opisem problemu
-   - Krokami do reprodukcji
-   - Spodziewanym vs aktualnym zachowaniem
+1. **Check Issues** - it might already be reported
+2. **Open an Issue** with:
+   - Clear description
+   - Steps to reproduce
+   - Expected vs actual behavior
    - System info (OS, Qt version, etc.)
 
-Dobry bug report:
+**Good bug report:**
 ```
 Title: Timer doesn't pause when window loses focus
 
@@ -70,38 +70,35 @@ Steps:
 1. Start timer
 2. Click outside window
 3. Wait 10 seconds
-4. Click back to window
+4. Click back
 
-Expected: Timer is paused
+Expected: Timer paused
 Actual: Timer continued counting
 
-Environment: 
-- OS: Arch Linux
-- Qt: 6.12
-- Build: ./bin/build
+Environment: Arch Linux, Qt 6.12
 ```
 
-## 💡 Feature requests?
+## 💡 Feature Requests
 
-1. **Otwórz Discussion** lub Issue
-2. Opisz use case
-3. Jakie by były korzyści?
+1. **Open an Issue or Discussion**
+2. Describe the use case
+3. Explain the benefit
 
-Dobry feature request:
+**Good feature request:**
 ```
 Title: Add preset configurations for different work styles
 
-Use case: Developers often use different Pomodoro times
+Use case: Developers often need different Pomodoro times
 - Traditional: 25/5
 - Short focus: 15/3
 - Deep work: 50/10
 
-Suggestion: "Preset" dropdown w Settings z pre-made opcjami
+Suggestion: "Preset" dropdown in Settings
 ```
 
-## 👨‍💻 Kod contributions
+## 👨‍💻 Code Contributions
 
-### Code style
+### Code Style
 
 **C++:**
 ```cpp
@@ -112,7 +109,7 @@ class PomodoroModel : public DashboardModel {
 void startStop();
 void resetTimer();
 
-// Members: m_camelCase (z m_ prefix)
+// Members: m_camelCase
 int m_workTime;
 QString m_state;
 
@@ -145,22 +142,35 @@ clang-format -i src/*.cpp src/*.h
 
 ### Documentation
 
-- Dodaj dokumentację dla publicznych funkcji
-- Użyj Qt documentation style:
+- Add docs for public functions
+- Use Qt documentation style:
 
 ```cpp
 /**
  * Starts the Pomodoro timer.
  * 
- * \note This will transition state from "idle" to "working"
+ * \note Transitions state from "idle" to "working"
  * \see stopTimer()
  */
 void startTimer();
 ```
 
+Document **why**, not **what**:
+
+```cpp
+// BAD
+// Set timer to 1500 seconds
+int timerDuration = 1500;
+
+// GOOD
+// Use 25 minutes (standard Pomodoro) for first-time users
+// to ensure good UX
+int timerDuration = 25 * 60;
+```
+
 ## 🧪 Testing
 
-Przed PR upewnij się że:
+Before submitting a PR:
 
 ```bash
 # Build succeeds
@@ -173,63 +183,43 @@ Przed PR upewnij się że:
 ./bin/test
 ```
 
-## 📚 Documentation
+## 🔄 PR Review Process
 
-Jądze zmieniasz behavior, update:
-- README.md (jeśli feature)
-- CONTRIBUTING.md (jeśli workflow)
-- Inline code comments (złożone logiki)
-
-Nie dokumentuj "co robi ten kod" (to widać z kodu) - dokumentuj "dlaczego tak jest".
-
-```cpp
-// BAD
-// Set timer to 1500 seconds
-int timerDuration = 1500;
-
-// GOOD
-// Use 25 minutes (standard Pomodoro) instead of customizable time
-// for first-time users to ensure good UX
-int timerDuration = 25 * 60;
-```
-
-## 🔄 PR Review process
-
-1. **GitHub Actions** będzie checować:
+1. **GitHub Actions** checks:
    - Build succeeds
    - Tests pass
    - No obvious issues
 
-2. **Maintainer review**:
+2. **Maintainer review:**
    - Code quality
    - Design alignment
    - Documentation
 
-3. **Feedback loop**:
-   - Requests for changes
+3. **Feedback:**
+   - Change requests
    - Suggestions
    - Questions
 
-4. **Merge** gdy wszystko jest OK!
+4. **Merge** when approved!
 
-## 🎓 Porada od doświadczonego
+## 🎓 Pro Tips
 
-> Małe PRy są lepsze niż duże. Mój największy PR to 500 linii i zajął 2 tygodnie na review. Teraz robi się je na <100 linii.
+> Small PRs are better than large ones. My biggest PR was 500 lines and took 2 weeks to review. Now I keep them <100 lines.
 
-## ❓ Pytania?
+## ❓ Questions?
 
-- 💬 **GitHub Discussions** - best dla pytań
+- 💬 **GitHub Discussions** - best for questions
 - 📧 **Email** - jarohull@gmail.com
-- 🐛 **GitHub Issues** - bugs i features
+- 🐛 **GitHub Issues** - bugs and features
 
 ---
 
 ## Code of Conduct
 
-- Bądź grzeczny
-- Szanuj innych
-- Błędy się zdarzają - to jest OK
-- Naucz się od innych
+- Be nice
+- Respect others
+- Mistakes happen - it's OK
+- Learn from each other
 
 ---
 

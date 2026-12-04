@@ -8,47 +8,45 @@
 
 ---
 
-## 🎯 Co to jest?
+## 🎯 What is this?
 
-**Pomodoro Timer** to aplikacja do zarządzania czasem oparta na metodzie Pomodoro. Pracujesz 25 minut, robisz sobie przerwę 5 minut, i powtarzasz aż twój mózg nie będzie już w stanie funkcjonować. 🧠
+**Pomodoro Timer** is a focus management app built on the Pomodoro Technique. Work for 25 minutes, take a 5-minute break, repeat until your brain stops working. 🧠
 
-Tworzona z **Qt 6** i **passion** do produktywności.
+Built with **Qt 6** and a passion for productivity.
 
-> **Fakt:** Pomidory nie podejmują decyzji, ale ich metoda pomaga CI je podejmować.
-
----
-
-## ✨ Funkcjonalności
-
-- ⏱️ **Inteligentny timer** - 25 min pracy, 5 min przerwy (edytowalne)
-- 🔔 **Powiadomienia systemowe** - nigdy nie przegapisz końca sesji (D-Bus notifications)
-- 📊 **Statystyki** - licznik dzisiaj + tygodniowo, historia w SQLite
-- 🎨 **Glass dashboard UI** - piękny, nowoczesny interfejs (inspirowany ASTRA)
-- 🌙 **Temat ciemny/jasny** - bezpieczeństwo dla oczu o 3 nad ranem
-- 🌍 **Multilingual** - Polskiego czy Angielskiego? Mamy oba!
-- ⚙️ **Konfiguracja** - dostosuj czasy pracy/przerwy do swoich potrzeb
-- 💾 **Trwałość** - sesje zapisane w SQLite, ustawienia w QSettings
+> **Fun fact:** Tomatoes don't make decisions, but their technique helps YOU make better ones.
 
 ---
 
-## 📦 Instalacja
+## ✨ Features
 
-### Arch Linux (Rekomendowany)
+- ⏱️ **Smart Timer** - 25 min work, 5 min break (fully customizable)
+- 🔔 **System Notifications** - Never miss the end of a session (D-Bus notifications)
+- 📊 **Statistics** - Daily & weekly counters, persistent SQLite history
+- 🎨 **Glass Dashboard UI** - Beautiful, modern interface inspired by ASTRA
+- 🌙 **Dark/Light Themes** - Eye-safe design for 3 AM coding sessions
+- 🌍 **Multilingual** - English, Polish, and extensible to more languages
+- ⚙️ **Customizable** - Adjust work/break times to YOUR workflow
+- 💾 **Persistent** - Sessions saved to SQLite, settings in QSettings
+
+---
+
+## 📦 Installation
+
+### Arch Linux (Recommended)
 
 ```bash
-# Zainstalować pomo z AUR (kiedy będzie)
 git clone https://github.com/jarohull-ai/pomo.git
 cd pomo
 ./bin/install  # makepkg + pacman -U
 ```
 
-### Build ze źródła
+### Build from Source
 
-**Wymagania:**
+**Requirements:**
 - Qt 6.12+ (`qt6-base`, `qt6-declarative`, `qt6-quickcontrols2`)
-- C++17 compiler (gcc, clang)
-- qmake6
-- make
+- C++17 compiler (gcc/clang)
+- qmake6, make
 
 **Build:**
 ```bash
@@ -60,62 +58,61 @@ cd pomo
 
 ---
 
-## 🚀 Użytkowanie
+## 🚀 Usage
 
 ```bash
-# Uruchomić aplikację
+# Run application
 ./build/pomo
 
-# Zmienna ENV dla języka (opcjonalnie)
-POMO_LANG=pl ./build/pomo  # Polski
+# Set language (optional)
 POMO_LANG=en ./build/pomo  # English
+POMO_LANG=pl ./build/pomo  # Polish
 ```
 
-### Klawisze skrótów
+### Keyboard Shortcuts
 
-| Klawisz | Akcja |
-|---------|-------|
+| Key | Action |
+|-----|--------|
 | `Space` | Start/Stop timer |
 | `R` | Reset timer |
-| `Q` | Wyjście z aplikacji |
+| `Q` | Quit application |
 
-### Kontrola myszą
+### Mouse Controls
 
-- **Start button** - rozpocznij sesję
-- **Pause button** - wznów/pauza
-- **Reset button** - resetuj timer
-- **Settings button** - otwórz ustawienia
+- **Start button** - Begin a focus session
+- **Pause button** - Pause/Resume
+- **Reset button** - Reset timer
+- **Settings button** - Open configuration
 
 ---
 
-## 🏗️ Architektura
+## 🏗️ Architecture
 
 ```
 pomo/
 ├── src/
-│   ├── pomodoromodel.h/cpp      ← Główna logika (Qt signals/slots)
-│   ├── dashboardmodel.h/cpp     ← Bazowa klasa dla modelu danych
+│   ├── pomodoromodel.h/cpp      ← Main logic (Qt signals/slots)
+│   ├── dashboardmodel.h/cpp     ← Base data model class
 │   ├── main.cpp                 ← Qt Quick entry point
-│   ├── theme.h/cpp              ← System kolorów
+│   ├── theme.h/cpp              ← Color system
 │   ├── translator.h/cpp         ← i18n (EN/PL)
 │   ├── qml/
 │   │   ├── Main.qml             ← Glass dashboard shell
-│   │   ├── TelemetryTile.qml    ← Metryk tiles
-│   │   └── StateStrip.qml       ← Dolny panel stanu
+│   │   ├── TelemetryTile.qml    ← Metric tiles
+│   │   └── StateStrip.qml       ← Status bar
 │   ├── i18n/
-│   │   ├── pomo_en.json
-│   │   └── pomo_pl.json
+│   │   ├── pomo_en.json         ← English strings
+│   │   └── pomo_pl.json         ← Polish strings
 │   └── resources.qrc            ← Qt resource file
 ├── bin/
-│   ├── build                    ← Skrypt budowania
-│   ├── install                  ← Instalacja (Arch)
-│   └── test                     ← Uruchamianie testów
-├── pkgbuild/
-│   └── PKGBUILD                 ← Arch Linux packaging
+│   ├── build                    ← Build script
+│   ├── install                  ← Arch install
+│   └── test                     ← Test runner
+├── pkgbuild/PKGBUILD           ← Arch packaging
 └── pomo.pro                     ← Qt project file
 ```
 
-### Przepływ danych
+### Data Flow
 
 ```
 Timer ticks (1s)
@@ -126,29 +123,27 @@ publish("timer", ...) → DashboardModel
   ↓
 emit changed() signal
   ↓
-QML Main.qml (re-render tiles)
+QML Main.qml (re-render)
   ↓
-UI aktualizuje (mm:ss, progress bar, licznik)
+UI updates (mm:ss, progress, counters)
 ```
 
 ---
 
-## 🗄️ Baza danych
+## 🗄️ Database
 
-**Lokalizacja:** `~/.local/share/jarohull/pomo/pomidora.db`
+**Location:** `~/.local/share/jarohull/pomo/pomidora.db`
 
-### Tabele
+### Tables
 
 ```sql
--- Sesje pracy
 CREATE TABLE sessions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   start_time DATETIME DEFAULT CURRENT_TIMESTAMP,
-  duration INTEGER,       -- w sekundach
-  category TEXT           -- "work" / "break"
+  duration INTEGER,       -- in seconds
+  category TEXT           -- "work" or "break"
 );
 
--- Ustawienia użytkownika
 CREATE TABLE settings (
   key TEXT PRIMARY KEY,
   value TEXT
@@ -159,23 +154,23 @@ CREATE TABLE settings (
 
 ## 🎨 UI/UX
 
-Aplikacja używa **glass morphism** design z:
-- Przezroczystymi kafelkami (tiles) na ciemnym tle
-- Miękkim lightingiem (gradients)
-- Responsywnym layoutem (dostosowuje się do rozmiaru okna)
-- Animacjami postępu
+Glass morphism design with:
+- Transparent tiles on dark background
+- Soft gradient lighting effects
+- Responsive layout (adapts to window size)
+- Smooth progress animations
 
-**Inspiracja:** [ASTRA](https://github.com/jarohull-ai/ASTRA) dashboard template
+**Inspired by:** [ASTRA Dashboard Template](https://github.com/jarohull-ai/ASTRA-UI-Template)
 
 ---
 
-## 🧪 Testowanie
+## 🧪 Testing
 
 ```bash
-# Build + test
+# Build and run tests
 ./bin/test
 
-# Lub ręcznie
+# Or manually
 cd build
 qmake6 ../tests/pomo_tests.pro
 make
@@ -184,69 +179,72 @@ QT_QPA_PLATFORM=offscreen ./pomo_tests
 
 ---
 
-## 📚 Wiki
+## 📚 Documentation
 
-Więcej szczegółów w [Wiki](https://github.com/jarohull-ai/pomo/wiki):
-- [Instrukcja instalacji](wiki/Installation.md)
-- [Architektura](wiki/Architecture.md)
+See [Wiki](https://github.com/jarohull-ai/pomo/wiki) for:
+- [Installation Guide](wiki/Installation.md)
+- [Architecture Deep Dive](wiki/Architecture.md)
 - [Troubleshooting](wiki/Troubleshooting.md)
-- [Contributing](CONTRIBUTING.md)
+- [Contributing Guide](CONTRIBUTING.md)
 
 ---
 
-## 🐛 Znane problemy
+## 📸 Screenshots
 
-| Problem | Rozwiązanie |
-|---------|------------|
-| Powiadomienia nie działają | Zainstaluj `libnotify` i upewnij się że D-Bus jest uruchomiony |
-| Aplikacja nie startuje | Sprawdź czy Qt6 libraries są zainstalowane: `pacman -Qe \| grep qt6` |
-| Timer nie tyka | Upewnij się że system clock jest synchronizowany (NTP) |
+Coming soon! For now, see the [Wiki](https://github.com/jarohull-ai/pomo/wiki#screenshots) for mockups.
+
+---
+
+## 🐛 Known Issues
+
+| Issue | Solution |
+|-------|----------|
+| Notifications not working | Install `libnotify`, ensure D-Bus is running |
+| App won't start | Check Qt6 is installed: `pacman -Qe \| grep qt6` |
+| Timer doesn't tick | Verify system clock is synchronized (NTP) |
 
 ---
 
 ## 🤝 Contributing
 
-Chcesz pomóc? Super! 🎉
+Found a bug or have an idea? Awesome! 🎉
 
-1. Fork repo
-2. Stwórz branch (`git checkout -b feature/amazing-thing`)
-3. Commit zmiany (`git commit -m "Add amazing thing"`)
+1. Fork the repo
+2. Create a feature branch (`git checkout -b feature/amazing-thing`)
+3. Commit changes (`git commit -m "Add amazing thing"`)
 4. Push (`git push origin feature/amazing-thing`)
-5. Otwórz Pull Request
+5. Open a Pull Request
 
-**Konwencje:**
-- C++ code style: Qt/LLVM (use clang-format)
-- Commit messages: imperatywne, konkretne
-- QML: camelCase dla properties, PascalCase dla components
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ---
 
-## 📝 Licencja
+## 📝 License
 
-MIT License - zobacz [LICENSE](LICENSE)
+MIT License - see [LICENSE](LICENSE)
 
 ---
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
 **Jaro Hullowicki** ([@jarohull-ai](https://github.com/jarohull-ai))
 
-> Pracuję w 25-minutowych sprintach. To aplikacja. To autobiografia. 🍅
+> I work in 25-minute sprints. This app is my autobiography. 🍅
 
 ---
 
 ## 🌟 Acknowledgments
 
-- [ASTRA UI Template](https://github.com/jarohull-ai/ASTRA-UI-Template) - glass design
+- [ASTRA UI Template](https://github.com/jarohull-ai/ASTRA-UI-Template) - glass design inspiration
 - [The Pomodoro Technique](https://en.wikipedia.org/wiki/Pomodoro_Technique) - Francesco Cirillo
-- Wszystkie pomidory świata 🍅
+- All the tomatoes in the world 🍅
 
 ---
 
-## 📮 Feedback & Support
+## 📮 Support
 
-- 🐛 **Bug reports:** [GitHub Issues](https://github.com/jarohull-ai/pomo/issues)
-- 💡 **Feature requests:** [GitHub Discussions](https://github.com/jarohull-ai/pomo/discussions)
+- 🐛 **Bugs:** [GitHub Issues](https://github.com/jarohull-ai/pomo/issues)
+- 💡 **Ideas:** [GitHub Discussions](https://github.com/jarohull-ai/pomo/discussions)
 - 📧 **Email:** jarohull@gmail.com
 
 ---
