@@ -86,6 +86,22 @@ POMO_LANG=pl ./build/pomo  # Polish
 
 ---
 
+## 📸 Screenshots
+
+### Ready State
+![Ready](https://raw.githubusercontent.com/jarohull-ai/pomo/master/screenshots/mockup-ready.svg)
+
+### Working Session
+![Working](https://raw.githubusercontent.com/jarohull-ai/pomo/master/screenshots/mockup-working.svg)
+
+### Break Time
+![Break](https://raw.githubusercontent.com/jarohull-ai/pomo/master/screenshots/mockup-break.svg)
+
+### Settings
+![Settings](https://raw.githubusercontent.com/jarohull-ai/pomo/master/screenshots/mockup-settings.svg)
+
+---
+
 ## 🏗️ Architecture
 
 ```
